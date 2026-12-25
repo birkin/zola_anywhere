@@ -1,0 +1,11 @@
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+.ruff_cache/
+
+/sample_site/public/
+/sample_site/portable/
+
+# Separate checkout of Zola
+/zola/

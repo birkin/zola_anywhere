@@ -1,0 +1,19 @@
+{% if page is defined %}{% set entry = page %}{% else %}{% set entry = section %}{% endif %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ entry.title }} · {{ config.title }}</title>
+  <link rel="stylesheet" href="{{ get_url(path='css/site.css', cachebust=true) | safe }}">
+</head>
+<body>
+  <header><a href="{{ get_url(path='@/_index.md') | safe }}">{{ config.title }}</a></header>
+  <main>
+    <img src="{{ get_url(path='harbor.svg') | safe }}" width="800" height="224" alt="A red lighthouse above a rocky shore">
+    <h1>{{ entry.title }}</h1>
+    {{ entry.content | safe }}
+  </main>
+  {% if page is defined %}<footer><a href="/">← Both walks</a></footer>{% endif %}
+</body>
+</html>

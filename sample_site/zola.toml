@@ -1,0 +1,4 @@
+base_url = "/"
+title = "Harbor walks"
+generate_sitemap = false
+generate_robots_txt = false
