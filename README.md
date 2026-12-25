@@ -22,6 +22,9 @@ Zola's build process requires specification of a base URL and assumes a web serv
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/) to run the script and [Zola](https://www.getzola.org/documentation/getting-started/installation/) to build the site. If you already have the project folder, open it in a terminal and skip to [Usage](#usage).
 
+Confirm you're able to run:
+`uv --version` and `zola --version` without errors.
+
 To get a fresh copy, start in the directory where you want to keep the project.
 
 ```bash
