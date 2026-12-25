@@ -1,12 +1,14 @@
 # zola_anywhere
 
+[Brief overview](#brief-overview) · [More info](#more-info) · [Local installation](#local-installation) · [Usage](#usage) · [Tests](#tests) · [Primary dependencies](#primary-dependencies)
+
+--- 
+
 ## Brief overview
 
-`zola_anywhere` makes a copy of a [Zola](https://www.getzola.org/) site that you can browse without a web server. Move the folder anywhere, double-click `index.html`, and follow the links.
+`zola_anywhere` makes a copy of a built [Zola](https://www.getzola.org/) site that you can browse without a web server. Move the folder anywhere, double-click `index.html`, and follow the links.
 
 ## More info
-
-[Brief overview](#brief-overview) · [More info](#more-info) · [Local installation](#local-installation) · [Usage](#usage) · [Tests](#tests) · [Primary dependencies](#primary-dependencies)
 
 Zola usually links to a directory and relies on a web server to open the `index.html` inside it. When you open a page from disk, your browser may show a directory listing instead.
 
@@ -16,12 +18,12 @@ Zola usually links to a directory and relies on a web server to open the `index.
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/) to run the script and [Zola](https://www.getzola.org/documentation/getting-started/installation/) to build the site. If you already have the project folder, open it in a terminal and skip to [Usage](#usage).
 
-To get a fresh copy, start in the directory where you want to keep the project. Replace `REPOSITORY_URL` with the HTTPS clone URL from GitHub's **Code** menu.
+To get a fresh copy, start in the directory where you want to keep the project.
 
 ```bash
 mkdir zola_stuff
 cd zola_stuff
-git clone REPOSITORY_URL zola_anywhere
+git clone https://github.com/birkin/zola_anywhere.git
 cd zola_anywhere
 ```
 
