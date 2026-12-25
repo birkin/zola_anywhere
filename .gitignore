@@ -6,6 +6,3 @@ __pycache__/
 
 /sample_site/public/
 /sample_site/portable/
-
-# Separate checkout of Zola
-/zola/

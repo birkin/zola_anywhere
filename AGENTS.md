@@ -24,14 +24,14 @@ If other instruction files exist (Copilot, IDE rules, contributor docs) and conf
 
 ## Project basics
 
-- The working directory is the outer `zola_stuff` directory. It contains a standalone script, tests, a small Zola site, and a separate checkout of Zola in `zola/`.
+- The `zola_anywhere/` repository contains a standalone script, tests, and a small Zola site.
 - The goal is a folder you can move, then browse from `index.html` without a web server.
 - Target Python 3.12.x. Use `uv` to select the interpreter and manage dependencies declared in the script's inline metadata. There is no application environment to activate.
-- The outer directory is not a Git repository. The Git workflow below applies when working in a repository. Check that repository for its own `AGENTS.md` first.
+- Check each repository for its own `AGENTS.md` before working there.
 
 ## How to run code
 
-Run commands from the outer directory. Use `uv run` for Python scripts.
+Run commands from `zola_anywhere/`. Use `uv run` for Python scripts.
 
 1. Run `zola --root sample_site build --base-url /` to generate the sample in `sample_site/public/`. Zola replaces the previous build. The slash makes Zola write site links that start at the root, without a domain.
 2. Run `uv run --python 3.12 ./make_portable.py --source-path sample_site/public --output-path sample_site/portable` to create the offline copy. Each run deletes and rebuilds the entire output directory. Keep only generated files there. The script reads local files and leaves the source intact. It does not fetch external resources. On first use, uv may download Python and dependencies.
@@ -201,6 +201,6 @@ When implementing a change (especially from an issue/task):
 - `run_tests.py` checks the command on a small directory of generated HTML, CSS, and assets. It checks that the script protects the source, removes obsolete files on a rebuild, and rejects invalid input before deleting the previous copy.
 - `sample_site/zola.toml`, `sample_site/content/`, `sample_site/templates/`, and `sample_site/static/` are the editable sample. Make changes here, then build again.
 - `sample_site/public/` and `sample_site/portable/` are generated copies. Do not make source changes in either directory.
-- `zola/` is the upstream Rust checkout. Work on the script and sample outside this checkout. Only change Zola itself when asked.
+- `../zola/`, if present, is a separate checkout of Zola's source code. The script does not need it. Only change Zola itself when asked.
 
 ---
