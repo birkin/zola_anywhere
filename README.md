@@ -8,11 +8,15 @@
 
 `zola_anywhere` makes a copy of a built [Zola](https://www.getzola.org/) site that you can browse without a web server. Move the folder anywhere, double-click `index.html`, and follow the links.
 
+
 ## More info
 
-Zola usually links to a directory and relies on a web server to open the `index.html` inside it. When you open a page from disk, your browser may show a directory listing instead.
+Zola's build process requires specification of a base URL and assumes a web server will serve the generated HTML pages
 
-[make_portable.py](make_portable.py) rewrites local links in HTML and CSS relative to each file. For example, on the lighthouse page in the [sample site](sample_site/), the link to a heading on the tide pools page changes from `/walks/tide-pools/#at-low-tide` to `../tide-pools/index.html#at-low-tide`.
+[make_portable.py](make_portable.py) makes a copy of the built Zola site, and in that copy, rewrites internal links in HTML and CSS so that the resulting site can be:
+- browsed locally by opening the root `index.html` file in a web-browser (via the "Open File..." menu).
+- placed, without modification, at any desired subdirectory on a web-server and work.  
+
 
 ## Local installation
 
@@ -29,6 +33,7 @@ cd zola_anywhere
 
 The first time you run the script, uv may download Python 3.12 and the dependency declared in the script. There's no separate environment to set up.
 
+
 ## Usage
 
 Run the commands below from `zola_anywhere/`.
@@ -39,12 +44,16 @@ Point `--source-path` at the directory Zola built. It must contain `index.html`.
 
 ### Try the sample site
 
+The `../` paths put both generated folders in `zola_stuff/`, outside the `zola_anywhere/` Git repository.
+
 ```bash
-zola --root sample_site build --base-url / &&
-uv run --python 3.12 ./make_portable.py --source-path sample_site/public --output-path sample_site/portable
+zola --root sample_site build --base-url / --output-dir ../sample_public --force &&
+uv run --python 3.12 ./make_portable.py --source-path ../sample_public --output-path ../sample_portable
 ```
 
-Zola builds the sample in `sample_site/public/`. If the build succeeds, the script creates `sample_site/portable/`. Move that whole folder, open its `index.html`, and follow **The lighthouse** → **tide pools at low tide** → **Both walks**.
+With `--force`, Zola replaces `../sample_public/` on each build. If the build succeeds, the script reads that folder and rebuilds `../sample_portable/`.
+
+Open `../sample_portable/index.html` and follow **The lighthouse** → **tide pools at low tide** → **Both walks**. You can move the entire `sample_portable/` folder and try the same links again.
 
 ### Use your own site
 
@@ -59,6 +68,7 @@ Use `--base-url /` so Zola generates links without a domain for this build. The 
 
 Open `../my_site/portable/index.html` in your browser. If conversion fails partway through, fix the reported problem and rerun the command to replace the incomplete copy.
 
+
 ## Tests
 
 From `zola_anywhere/`, run the [tests](run_tests.py) with uv.
@@ -69,8 +79,11 @@ uv run --python 3.12 ./run_tests.py
 
 The tests use temporary files and Python's built-in `unittest`. They check links and assets in a moved copy, removal of obsolete files on rebuild, and protection against overlapping directories or a missing home page. They don't require Zola.
 
+
 ## Primary dependencies
 
-- **lxml** (`>=6.1,<7`) is the only third-party Python package. [make_portable.py](make_portable.py) uses `lxml.html` to parse HTML and rewrite links in pages and stylesheets.
+- **lxml** is the only third-party Python package. [make_portable.py](make_portable.py) uses `lxml.html` to parse HTML and rewrite links in pages and stylesheets.
 - **uv** selects Python 3.12 and installs the version of lxml specified in the script's [inline metadata](https://docs.astral.sh/uv/guides/scripts/).
 - **Zola** builds the source site. The conversion script works directly on the generated files.
+
+---
