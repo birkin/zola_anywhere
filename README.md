@@ -50,8 +50,8 @@ Point `--source-path` at the directory Zola built. It must contain `index.html`.
 The `../` paths put both generated folders in `zola_stuff/`, outside the `zola_anywhere/` Git repository.
 
 ```bash
-zola --root sample_site build --base-url / --output-dir ../sample_public --force &&
-uv run --python 3.12 ./make_portable.py --source-path ../sample_public --output-path ../sample_portable
+zola --root "./sample_site" build --base-url "/" --output-dir "../sample_public" --force &&
+uv run --python "3.12" ./make_portable.py --source-path "../sample_public" --output-path "../sample_portable"
 ```
 
 With `--force`, Zola replaces `../sample_public/` on each build. If the build succeeds, the script reads that folder and rebuilds `../sample_portable/`.
