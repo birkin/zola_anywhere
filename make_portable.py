@@ -1,6 +1,6 @@
 # /// script
-# requires-python = ">=3.12"
-# dependencies = ["lxml>=6.1,<7"]
+# requires-python = ">=3.12.16,<3.13"
+# dependencies = ["lxml~=6.2.0"]
 # ///
 
 """
